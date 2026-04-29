@@ -1,0 +1,24 @@
+version: "3.9"
+
+services:
+  server:
+    build:
+      context: ./server
+    container_name: form-server
+    ports:
+      - "3001:3001"
+    environment:
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+      AWS_REGION: ${AWS_REGION:-us-east-1}
+      TABLE_NAME: ${TABLE_NAME:-FormSubmissions}
+      CATEGORY_INDEX: ${CATEGORY_INDEX:-category-index}
+
+  client:
+    build:
+      context: .
+    container_name: form-client
+    ports:
+      - "5173:5173"
+    depends_on:
+      - server
